@@ -81,6 +81,9 @@ def run(args: argparse.Namespace) -> None:
         baseline = sum(values) / len(values)
         deviation = max(1.0, sum(abs(v - baseline) for v in values) / len(values))
         print(f"\nBaseline: {baseline:.1f}% | normal variation: {deviation:.1f}%")
+        if len(set(values)) == 1:
+            print("Warning: Windows reported the same RSSI value throughout calibration.")
+            print("This Wi-Fi adapter/driver may not provide enough resolution for sensing.")
         print("Sensing started. Press Ctrl+C to stop.")
 
         score = 0.0
