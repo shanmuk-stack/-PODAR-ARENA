@@ -15,15 +15,51 @@ Only monitor a home/network where you have permission. Do not use this to monito
 ## Quick start on Windows
 
 1. Connect the Dell to the Archer C20 Wi-Fi. Keep the laptop in a fixed position.
-2. Install Python 3.10+ from [python.org](https://www.python.org/downloads/windows/) and select **Add Python to PATH**.
-3. Open PowerShell in this folder.
-4. Run:
+2. Install Python 3.10+ from [python.org](https://www.python.org/downloads/windows/). In the installer, enable **Add python.exe to PATH**, then finish the installation.
+   Alternatively, in PowerShell you can install it with `winget install Python.Python.3.12`.
+3. Close and reopen PowerShell, then verify the installation:
+
+```powershell
+python --version
+```
+
+If `python` still opens the Microsoft Store message, use the Python launcher instead:
+
+```powershell
+py --version
+```
+
+You can also disable the Store aliases in **Settings > Apps > Advanced app settings > App execution aliases** by turning off `python.exe` and `python3.exe`.
+
+4. Change directory to the folder containing `wifi_sensing.py`. For example:
+
+```powershell
+cd "$HOME\Downloads\wifi-sensing"
+```
+
+Use the actual folder where you saved the project. Confirm it is the right folder with:
+
+```powershell
+Get-ChildItem wifi_sensing.py
+```
+
+5. Run:
 
 ```powershell
 python wifi_sensing.py --calibration 30 --interval 2
 ```
 
-Stand still and keep the room empty during calibration. After calibration, the program prints the RSSI, a change score, and a motion/quiet state. Press `Ctrl+C` to stop. Measurements are saved locally to `data/measurements.csv`.
+Stand still and keep the room empty during calibration. After calibration, the program prints the RSSI, a change score, and a motion/quiet state. Press `Ctrl+C` to stop. Measurements are saved locally to `data/measurements.csv`. This is a data file, not a command: to view it in PowerShell use:
+
+```powershell
+Get-Content .\data\measurements.csv
+```
+
+or open it in Notepad:
+
+```powershell
+notepad .\data\measurements.csv
+```
 
 For a more sensitive detector:
 
